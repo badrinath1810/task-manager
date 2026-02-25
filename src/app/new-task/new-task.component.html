@@ -1,0 +1,35 @@
+<h2>Enter an new Task</h2>
+
+<form [formGroup]="taskGroup" (ngSubmit)="onSubmit()">
+    <div>
+        <label id = "taskName">Task Title</label>
+        <input type = "text" formControlName="taskName" placeholder="Title">
+        <p *ngIf = "taskGroup.get('taskName')?.invalid && taskGroup.get('taskName')?.touched">Name must be valid</p> 
+    </div>
+
+    <div>
+        <label id = "taskDesc">Enter Task Description</label>
+         <textarea formControlName = "taskDesc" placeholder="Enter description here"></textarea>
+        <p *ngIf = "taskGroup.get('taskDesc')?.invalid && taskGroup.get('taskDesc')?.touched">Description must not be empty</p> 
+    
+    </div>
+
+    <div>
+        <label id = "finishDate">Enter finish date</label>
+        <input type = "date" formControlName="finishDate">
+        <p *ngIf = "taskGroup.get('finishDate')?.invalid && taskGroup.get('finishDate')?.touched">Finish date must not beempty</p>
+    </div>
+
+    <div>
+        <label id = "priority">Priority level</label>
+         <select>
+            <option value = "low">Low</option>
+            <option value = "medium">Medium</option>
+            <option value = "high">High</option>
+        </select>
+        <p *ngIf = "taskGroup.get('priority')?.invalid && taskGroup.get('priority')?.touched">Priority must be choosen</p>
+    </div>
+
+    <button type = "submit">Submit</button>
+</form>
+
